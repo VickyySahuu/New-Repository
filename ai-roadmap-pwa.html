@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0b0c10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI Roadmap">
+<title>AI Engineer Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0b0c10;color:#e4e4f0;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;padding-bottom:80px}
+:root{--accent:#7b6cf6;--a2:#f5956a;--a3:#5ef0b0;--a4:#f0607a;--y:#f5d94e;--c:#4eddf5;--bg:#0b0c10;--s:#13141a;--s2:#1a1b23;--b:#22232e;--dim:#7a7a9a;--faint:#32334a}
+
+/* HEADER */
+.hero{padding:24px 16px 16px;background:linear-gradient(180deg,#12131c,var(--bg))}
+.hero-tag{font-family:monospace;font-size:10px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:11px;color:var(--dim);margin-top:6px}
+.stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.stat{background:var(--s);border:1px solid var(--b);padding:8px 12px;border-radius:8px}
+.stat-l{font-family:monospace;font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:1px}
+.stat-v{font-family:monospace;font-size:16px;font-weight:700;color:var(--a3)}
+
+/* TABS */
+.tabs{position:sticky;top:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--b);display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--dim);font-family:monospace;font-size:10px;padding:11px 14px;cursor:pointer;white-space:nowrap;letter-spacing:1px;text-transform:uppercase}
+.tab.on{color:#e4e4f0;border-bottom-color:var(--accent);background:var(--s2)}
+
+/* CONTENT */
+.page{display:none;padding:14px 14px 0}
+.page.on{display:block}
+
+/* PHASE CARDS */
+.phase{background:var(--s);border:1px solid var(--b);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.ph{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer}
+.pn{font-family:monospace;font-size:20px;font-weight:700;color:var(--faint);min-width:32px}
+.pi{flex:1}
+.pi h3{font-size:14px;font-weight:700}
+.pi p{font-family:monospace;font-size:10px;color:var(--dim);margin-top:2px}
+.pd{text-align:right}
+.pd span{font-family:monospace;font-size:10px;display:block}
+.pd b{font-family:monospace;font-size:14px;color:var(--faint);margin-top:4px;display:block}
+.pbody{display:none;border-top:1px solid var(--b)}
+.pbody.on{display:block}
+.ptabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--b);scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{background:none;border:none;border-bottom:2px solid transparent;color:var(--dim);font-family:monospace;font-size:10px;padding:8px 12px;cursor:pointer;white-space:nowrap;text-transform:uppercase;letter-spacing:1px}
+.ptab.on{color:#e4e4f0;border-bottom-color:var(--a3);background:var(--s2)}
+.pcontent{padding:14px}
+
+/* LISTS */
+ul.items{list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.items li{display:flex;gap:8px;font-size:13px;line-height:1.5}
+ul.items li::before{content:"›";min-width:12px;margin-top:1px}
+ul.done li::before{content:"✓";color:var(--a3);font-size:11px}
+ul.cross li::before{content:"✕";color:var(--a4)}
+ul.pin li::before{content:"📎"}
+
+/* PROJECT CARD */
+.proj{background:var(--s2);border:1px solid var(--b);border-radius:6px;padding:14px}
+.proj-label{font-family:monospace;font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.proj h4{font-size:15px;font-weight:700;margin-bottom:8px}
+.proj p{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:monospace;font-size:10px;padding:3px 8px;border-radius:3px}
+
+/* TIMETABLE */
+.trow{background:var(--s);border:1px solid var(--b);border-radius:6px;padding:10px 14px;margin-bottom:8px}
+.ttime{font-family:monospace;font-size:11px;color:var(--a3)}
+.tact{font-size:13px;margin-top:3px}
+.tnote{font-size:11px;color:var(--dim);margin-top:2px;font-style:italic}
+.tdur{font-family:monospace;font-size:10px;color:var(--dim);float:right}
+
+/* BARS */
+.bar-row{margin-bottom:10px;background:var(--s);border:1px solid var(--b);padding:10px 14px;border-radius:6px}
+.bar-top{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.bar-val{font-family:monospace;font-size:12px}
+.bar-bg{background:var(--b);border-radius:2px;height:6px}
+.bar-fill{height:6px;border-radius:2px}
+
+/* MILESTONES */
+.timeline{position:relative;padding-left:50px}
+.timeline::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:1px;background:var(--b)}
+.ms{position:relative;margin-bottom:24px}
+.ms-dot{position:absolute;left:-50px;width:38px;height:38px;border-radius:50%;background:var(--s);border:2px solid;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:9px;text-align:center;line-height:1.2;z-index:1}
+.ms-tag{font-family:monospace;font-size:9px;text-transform:uppercase;letter-spacing:2px}
+.ms h4{font-size:15px;font-weight:700;margin:4px 0 8px}
+.ms-box{background:var(--s);border:1px solid var(--b);border-radius:6px;padding:12px}
+
+/* EXCEPTIONAL */
+.exc{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:16px;display:flex;gap:14px;margin-bottom:10px}
+.exc-icon{font-size:24px;min-width:32px}
+.exc h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.exc p{font-size:12px;color:var(--dim);line-height:1.5}
+
+/* CAREER */
+.cstep{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--b)}
+.cperiod{font-family:monospace;font-size:10px;color:var(--accent);line-height:1.5}
+.ctitle{font-size:13px;font-weight:700;margin-bottom:4px}
+.cdesc{font-size:12px;color:var(--dim);line-height:1.5}
+
+/* INSTALL BANNER */
+#installBanner{display:none;position:fixed;bottom:70px;left:14px;right:14px;background:var(--accent);color:#fff;padding:14px 16px;border-radius:10px;z-index:999;align-items:center;gap:12px;box-shadow:0 4px 20px rgba(123,108,246,0.4)}
+#installBanner p{flex:1;font-size:13px;font-weight:500}
+#installBtn{background:#fff;color:var(--accent);border:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+#dismissBtn{background:none;border:none;color:rgba(255,255,255,0.7);font-size:20px;cursor:pointer;padding:0 4px}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--s);border-top:1px solid var(--b);display:flex;z-index:98}
+.bntab{flex:1;background:none;border:none;color:var(--dim);font-family:monospace;font-size:8px;padding:10px 4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-transform:uppercase;letter-spacing:0.5px}
+.bntab.on{color:var(--accent)}
+.bntab span{font-size:18px}
+
+.note{background:rgba(123,108,246,0.08);border-left:2px solid var(--accent);padding:12px 14px;font-size:13px;color:var(--dim);margin-top:12px;border-radius:0 4px 4px 0}
+.note strong{color:#e4e4f0}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">// complete career roadmap</div>
+  <h1>Beginner → <span>AI Engineer</span></h1>
+  <p class="hero-sub">OpenAI · Anthropic · DeepMind · Meta AI</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-l">Timeline</div><div class="stat-v">18–30mo</div></div>
+    <div class="stat"><div class="stat-l">Intern Ready</div><div class="stat-v">3–4mo</div></div>
+    <div class="stat"><div class="stat-l">Daily</div><div class="stat-v">6–8hr</div></div>
+    <div class="stat"><div class="stat-l">Phases</div><div class="stat-v">10</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="showPage(0)">Phases</button>
+  <button class="tab" onclick="showPage(1)">Daily</button>
+  <button class="tab" onclick="showPage(2)">Milestones</button>
+  <button class="tab" onclick="showPage(3)">Projects</button>
+  <button class="tab" onclick="showPage(4)">Exceptional</button>
+</div>
+
+<!-- PAGE 0: PHASES -->
+<div class="page on" id="p0"></div>
+
+<!-- PAGE 1: DAILY -->
+<div class="page" id="p1">
+  <div style="background:var(--s);border:1px solid var(--b);border-radius:8px;padding:14px;margin-bottom:14px">
+    <div style="font-family:monospace;font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Total per day</div>
+    <div style="font-size:28px;font-weight:800;color:var(--a3)">~8.5 hrs</div>
+    <div style="font-size:12px;color:var(--dim);margin-top:4px">Exam weeks: 4 hrs. Never 0. Consistency beats intensity.</div>
+  </div>
+  <div id="bars"></div>
+  <div id="timetable"></div>
+</div>
+
+<!-- PAGE 2: MILESTONES -->
+<div class="page" id="p2">
+  <p style="font-size:12px;color:var(--dim);margin-bottom:16px;line-height:1.5">Miss a checkpoint? Recalibrate the timeline, not the goal.</p>
+  <div class="timeline" id="timeline"></div>
+</div>
+
+<!-- PAGE 3: PROJECTS -->
+<div class="page" id="p3">
+  <p style="font-size:12px;color:var(--dim);margin-bottom:14px;line-height:1.5">Build these in order. Each is portfolio-ready and interview-relevant — not a tutorial clone.</p>
+  <div id="projects"></div>
+</div>
+
+<!-- PAGE 4: EXCEPTIONAL -->
+<div class="page" id="p4">
+  <div class="note" style="margin-bottom:16px;margin-top:0"><strong>The honest truth:</strong> Depth + evidence of real work beats knowledge breadth. Someone who implemented a transformer from scratch and deployed a real product beats someone with every course certificate but no output.</div>
+  <div id="exceptional"></div>
+  <div style="background:var(--s);border:1px solid var(--b);border-radius:8px;padding:16px;margin-top:16px">
+    <div style="font-family:monospace;font-size:10px;color:var(--a2);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">Long-term path to OpenAI/Anthropic</div>
+    <div id="career"></div>
+    <p style="font-size:12px;color:var(--dim);line-height:1.5;font-style:italic;margin-top:8px">OpenAI/Anthropic hire people who built real AI systems at scale — not just those who know theory.</p>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div id="installBanner">
+  <p>📲 Add to Home Screen for offline access</p>
+  <button id="installBtn">Install</button>
+  <button id="dismissBtn">✕</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bntab on" onclick="showPage(0)"><span>📋</span>Phases</button>
+  <button class="bntab" onclick="showPage(1)"><span>🕐</span>Daily</button>
+  <button class="bntab" onclick="showPage(2)"><span>🎯</span>Goals</button>
+  <button class="bntab" onclick="showPage(3)"><span>🛠</span>Projects</button>
+  <button class="bntab" onclick="showPage(4)"><span>⚡</span>Excel</button>
+</div>
+
+<script>
+const PHASES = [
+  {num:"01",color:"#7b6cf6",name:"Programming Foundations",dur:"Weeks 1–6",sub:"Python · Linux · Git · Basics",
+   learn:["Python: functions, classes, decorators, generators, comprehensions","Python stdlib: os, sys, pathlib, json, re, collections","Type hints, virtual envs (venv/conda), pip","Linux: bash scripting, grep, awk, SSH, process management","Git: branches, rebase, cherry-pick, GitHub workflow","Data structures: lists, dicts, sets — know their Big-O"],
+   skip:["Async/await — learn in Phase 3","C/C++ — not needed yet","Docker — Phase 3","Any AI/ML — don't jump ahead"],
+   project:{name:"CLI Automation Toolkit",desc:"File organizer, GitHub activity tracker, markdown converter. Teaches file I/O, REST APIs, modular Python.",tags:["Python","Click","GitHub API"]},
+   goals:["Week 1–2: Python syntax, OOP, file handling","Week 3: stdlib, comprehensions, error handling","Week 4: Git mastery + Linux CLI fluency","Week 5–6: Start 100 LeetCode easy (1–2/day)"],
+   res:["Automate the Boring Stuff (free online)","MIT Missing Semester (missing.csail.mit.edu)","exercism.io for practice"]},
+  {num:"02",color:"#f5956a",name:"CS Fundamentals",dur:"Weeks 5–16",sub:"DSA · OS · Networks · Databases",
+   learn:["Arrays, strings, hashmaps — master these first","Linked lists, stacks, queues, trees, heaps","Graphs: BFS, DFS, Dijkstra, topological sort","Dynamic programming — be competent, not perfect","OS: processes, threads, memory management, virtual memory","Networks: TCP/IP, HTTP/HTTPS, REST, sockets","Databases: SQL, indexing, ACID, basic NoSQL","Target: 200 LeetCode (150 medium, 50 hard)"],
+   skip:["Advanced OS kernel programming","Network protocols below TCP","DB internals — defer to Phase 7"],
+   project:null,
+   goals:["1 hr/day DSA throughout this phase","Cover one DSA category per week","Study OS + Networks with college courses","Build CS mental models alongside coding"],
+   res:["Neetcode.io — structured LeetCode roadmap","Abdul Bari algorithms on YouTube","CS50 Harvard (free)","CMU 15-445 databases (free online)"]},
+  {num:"03",color:"#5ef0b0",name:"Backend Development",dur:"Weeks 9–16",sub:"FastAPI · PostgreSQL · Redis · Docker",
+   learn:["FastAPI: routing, Pydantic, dependency injection, middleware","Async Python: async/await, asyncio, event loop internals","PostgreSQL: schema design, joins, indexes, asyncpg","Redis: caching, pub/sub, rate limiting, sessions","Docker: Dockerfiles, docker-compose, multi-stage builds","REST API design: versioning, pagination, JWT/OAuth2","Deploy to Railway / Render / AWS EC2"],
+   skip:["GraphQL (only if a job needs it)","Kubernetes — Phase 7","Frontend frameworks — not priority yet"],
+   project:{name:"Production REST API + Auth",desc:"FastAPI backend with JWT auth, PostgreSQL, Redis, Docker, deployed to cloud. Gets you SWE internship-ready.",tags:["FastAPI","PostgreSQL","Redis","Docker"]},
+   goals:["Week 1: FastAPI fundamentals, Pydantic","Week 2: Async Python, database integration","Week 3: Redis, auth (JWT), Docker","Week 4: Deploy + write a proper README"],
+   res:["FastAPI official docs (exceptional quality)","Architecture Patterns with Python (free online)","Docker official getting-started tutorial"]},
+  {num:"04",color:"#f0607a",name:"AI & Machine Learning",dur:"Weeks 13–22",sub:"NumPy · Pandas · Scikit-learn · Math",
+   learn:["NumPy: vectorized ops, broadcasting — implement from scratch","Pandas: data wrangling, groupby, merge, missing values","Matplotlib/Seaborn: visualize everything you train","Scikit-learn: pipelines, cross-val, feature engineering","Classic ML: linear regression, logistic, decision trees, SVM, k-means, PCA","Train/val/test splits, overfitting, regularization, bias-variance","MATH NOW: Linear algebra (3B1B), partial derivatives, probability + Bayes"],
+   skip:["Real Analysis / Topology — never for engineers","Optimization theory — defer to Phase 9","Advanced stats beyond basic distributions"],
+   project:{name:"End-to-End ML Pipeline",desc:"Real Kaggle dataset → EDA → feature engineering → 5+ models → hyperparameter tuning → deploy as FastAPI endpoint with monitoring.",tags:["Scikit-learn","Pandas","FastAPI","Kaggle"]},
+   goals:["Week 1–2: NumPy + Pandas mastery","Week 3–4: Classic ML algorithms with math","Week 5–6: Scikit-learn pipelines + cross-validation","Week 7–8: Full ML project end-to-end"],
+   res:["StatQuest with Josh Starmer (YouTube)","Kaggle Learn courses (free)","Andrew Ng ML Specialization (audit free)","3Blue1Brown: Essence of Linear Algebra (YouTube)"]},
+  {num:"05",color:"#f5d94e",name:"Deep Learning & Transformers",dur:"Weeks 20–30",sub:"PyTorch · Attention · Transformers · Papers",
+   learn:["Build neural net from scratch in NumPy first — cements backprop","PyTorch: tensors, autograd, nn.Module, DataLoader, training loops","CNNs: convolutions, pooling, ResNet, batch normalization","RNNs/LSTMs: understand why they fail at long sequences","Implement scaled dot-product attention from scratch","Transformer: encoder, decoder, positional encoding, multi-head attention","Read: Attention Is All You Need · BERT · GPT-3 papers"],
+   skip:["GANs — interesting but not critical path","Diffusion models — Phase 6+","Reinforcement learning — defer to Phase 9"],
+   project:{name:"miniGPT from Scratch",desc:"Character-level GPT transformer in PyTorch. Train on Shakespeare or code. Understand every single line. Based on Karpathy's nanoGPT. The most educational project in this roadmap.",tags:["PyTorch","Transformers","CUDA","nanoGPT"]},
+   goals:["Week 1–2: NumPy neural net + PyTorch basics","Week 3–4: CNNs, RNNs, why attention was invented","Week 5–6: Implement attention mechanism from scratch","Week 7–8: Full transformer → train miniGPT"],
+   res:["Karpathy 'Neural Networks: Zero to Hero' (YouTube) — THE course","The Illustrated Transformer — Jay Alammar","fast.ai Part 2","PyTorch official tutorials"]},
+  {num:"06",color:"#4eddf5",name:"LLM Engineering",dur:"Weeks 28–40",sub:"RAG · Fine-tuning · Vector DBs · Agents",
+   learn:["OpenAI/Anthropic/Gemini APIs: completions, function calling, streaming","Prompt engineering: few-shot, chain-of-thought, structured output","RAG: chunking strategies, embedding, retrieval, reranking","Vector databases: Pinecone, Chroma, pgvector — understand HNSW","Fine-tuning: LoRA, QLoRA, SFT — when to fine-tune vs RAG","LLM Evals: build evaluation pipelines, not vibes-based testing","Agents: tool use, ReAct pattern, multi-agent orchestration","Observability: Langfuse, tracing, cost tracking"],
+   skip:["Building your own embedding model — use existing","Full RLHF from scratch — research territory"],
+   project:{name:"Production RAG System",desc:"PDF/URL ingestion → chunking → embed → pgvector store → retrieve → generate with citations → stream to frontend. Add eval pipeline + caching. Deploy it. This single project gets AI engineering interviews.",tags:["RAG","pgvector","FastAPI","OpenAI","Langfuse"]},
+   goals:["Week 1–2: LLM API mastery, prompt engineering","Week 3–5: RAG pipeline from scratch","Week 6–8: Vector DBs, fine-tuning experiment","Week 9–10: Agents, evals, deploy everything"],
+   res:["Anthropic Cookbook (github.com/anthropics/anthropic-cookbook)","OpenAI Cookbook (github.com/openai/openai-cookbook)","HuggingFace Courses (huggingface.co/learn)","DeepLearning.AI short courses (many free)"]},
+  {num:"07",color:"#c46af7",name:"System Design & MLOps",dur:"Weeks 36–48",sub:"Distributed Systems · Model Serving · Infra",
+   learn:["Distributed systems: CAP theorem, eventual consistency, Raft/Paxos","Load balancing, horizontal scaling, sharding","Message queues: Kafka, RabbitMQ — async ML pipelines","Model serving: TorchServe, Triton, vLLM, Ollama","ML pipelines: Airflow/Prefect, training/eval/deploy orchestration","Observability: Prometheus, Grafana, distributed tracing","GPU basics: CUDA, tensor parallelism, data parallelism — conceptual"],
+   skip:["Kubernetes deep dive — conceptual understanding enough for now","Custom CUDA kernels — research/infra specialization"],
+   project:{name:"AI Agent System",desc:"Multi-step reasoning agent with tool use (web search, code interpreter, DB queries). Implement ReAct loop from scratch. Add full observability. Show real task completion end-to-end.",tags:["Agents","Tool Use","Kafka","Prometheus"]},
+   goals:["Week 1–3: Distributed systems fundamentals","Week 4–6: Model serving + ML pipelines","Week 7–9: Observability + system design practice","Week 10–12: AI agent project + architecture diagrams"],
+   res:["Designing Data-Intensive Applications — Kleppmann (THE book)","System Design Primer (GitHub, free)","chip-huyen.com/blog — ML systems bible","ByteByteGo blog + YouTube"]},
+  {num:"08",color:"#5ef0b0",name:"Open Source Contributions",dur:"Months 8–18 (ongoing)",sub:"HuggingFace · LangChain · PyTorch",
+   learn:["Start with docs fixes + test additions — legitimately useful","Fix 'good first issue' labeled issues in repos you use daily","Read the entire codebase before touching anything","Start smaller: sentence-transformers, tiktoken, litellm","Graduate to: LangChain, HuggingFace Transformers, vLLM","Write blog posts about your contributions and findings"],
+   skip:["Don't spread across 10 repos — pick one and go deep"],
+   project:{name:"Your Own AI Service (SaaS)",desc:"Launch a real product. Pick a niche. Get real users. Even 10 users matters. Ideas: code review bot, meeting summarizer, flashcard generator, research assistant.",tags:["Full Stack","LLMs","Production","Real Users"]},
+   goals:["Month 8–9: Find your repo, read the codebase","Month 9–10: First PR (docs or tests)","Month 10–12: First feature or bug fix PR","Month 12+: Regular contributor status"],
+   res:["GitHub 'good first issue' label on any AI repo","firstcontributions.github.io for process","dev.to and Medium for publishing findings"]},
+  {num:"09",color:"#f5956a",name:"Research Preparation",dur:"Months 12–24",sub:"Paper reading · Reproducing results",
+   learn:["Paper reading: Abstract → Figures → Read → Reproduce","Papers in order: Attention → BERT → GPT-2 → InstructGPT → LoRA → FlashAttention → LLaMA","Maintain paper notes doc (3-sentence summaries)","Use paperswithcode.com + Semantic Scholar","Reproduce a key result from every paper you read","Information theory now: entropy, KL divergence, cross-entropy"],
+   skip:["Real Analysis / Topology — never for engineers","Optimization theory (only if targeting research roles)"],
+   project:null,
+   goals:["Read 1 foundational paper per week minimum","Reproduce 1 result per month","Write a summary blog post per paper","Track frontier papers as they drop"],
+   res:["arxiv.org (cs.AI, cs.LG, cs.CL sections)","paperswithcode.com","The Annotated Transformer (Harvard NLP blog)","Lil'Log by Lilian Weng (lilianweng.github.io)"]},
+  {num:"10",color:"#7b6cf6",name:"Interview Preparation",dur:"2–3 months before applying",sub:"DSA · ML Theory · System Design · Behavioral",
+   learn:["DSA: LeetCode medium/hard. 2–4 rounds at top companies.","ML knowledge: explain attention, derive backprop, LoRA internals","System design: LLM inference API, recommendation system","Coding quality: clean code, edge cases, testing approach","Behavioral: prepare 3 strong project stories (STAR format)","Mock interviews: Pramp, interviewing.io, peers"],
+   skip:["Don't grind 8 hrs DSA — that's a different job track"],
+   project:null,
+   goals:["Week 1–4: 2 hr/day DSA (100+ problems)","Week 5–6: ML theory review, derive key algorithms","Week 7–8: 5+ system design mock sessions","Week 9–12: Full mock interviews weekly"],
+   res:["Neetcode.io — structured interview prep","Pramp.com — free mock interviews","interviewing.io — anonymous technical interviews","github.com/khangich/machine-learning-interview"]}
+];
+
+const TIMETABLE = [
+  {t:"06:30–07:00",a:"Wake up + review yesterday's notes (mental recall)",d:"30 min",n:"No screen first 10 min"},
+  {t:"07:00–09:00",a:"Deep study block — hardest subject of the phase",d:"2 hr",n:"Peak focus. Zero distractions."},
+  {t:"09:00–11:00",a:"College classes / coursework",d:"2 hr",n:"Pay attention to OS, Networks, DB"},
+  {t:"11:00–12:00",a:"DSA practice — LeetCode / Codeforces",d:"1 hr",n:"1–2 problems. Consistency > marathons"},
+  {t:"12:00–13:00",a:"Lunch + actual rest",d:"1 hr",n:"No doom-scrolling"},
+  {t:"13:00–15:30",a:"Project / hands-on coding block",d:"2.5 hr",n:"Build things. Ship things. Commit daily."},
+  {t:"15:30–16:30",a:"Reading / theory — papers, blogs, docs",d:"1 hr",n:"Arxiv papers after Phase 5"},
+  {t:"16:30–17:30",a:"College work / assignments",d:"1 hr",n:"Don't let GPA collapse"},
+  {t:"17:30–19:00",a:"Break, exercise, dinner",d:"1.5 hr",n:"Exercise is non-negotiable"},
+  {t:"19:00–21:00",a:"Secondary learning — lighter topics, revision",d:"2 hr",n:"Flashcards, lectures, review"},
+  {t:"21:00–21:30",a:"GitHub commit + daily log",d:"30 min",n:"3 lines: learned, problem, tomorrow"}
+];
+
+const MILESTONES = [
+  {m:"Month 1",c:"#7b6cf6",title:"Python & Linux Fluency",items:["Write Python without googling syntax","Navigate Linux terminal fluently","Daily GitHub commits streak","30 LeetCode easy problems done","CLI tool project shipped"]},
+  {m:"Month 2",c:"#f5956a",title:"Backend Competence",items:["REST API with auth, DB, Docker deployed","Understand async Python + event loops","60+ LeetCode problems total","Can design basic 3-tier architecture","Ready to apply for SWE internships"]},
+  {m:"Month 4",c:"#5ef0b0",title:"ML Engineer Baseline",items:["Implement linear/logistic regression from scratch","End-to-end ML pipeline deployed","Understand bias-variance + regularization","Can explain gradient descent simply","100+ LeetCode problems"]},
+  {m:"Month 6",c:"#f0607a",title:"Deep Learning Done",items:["Transformer implemented from scratch","miniGPT trained and working","Read Attention Is All You Need paper","Explain multi-head attention from memory","Apply for AI internships at startups"]},
+  {m:"Month 9",c:"#f5d94e",title:"LLM Engineer",items:["RAG system deployed with real demo","Build + eval + compare RAG pipelines","LoRA fine-tuning experiment completed","First open source PR merged","200+ LeetCode, targeting hard"]},
+  {m:"Month 18",c:"#4eddf5",title:"Tier-1 Ready",items:["Live AI product with real users","3+ meaningful OSS contributions","Strong system design skills","15+ key AI papers read and discussed","300+ LeetCode, hard DP + graphs comfortable"]}
+];
+
+const EXCEPTIONAL = [
+  {icon:"🔬",title:"Go One Layer Deeper",desc:"Average: use HuggingFace. Exceptional: read the source code. Implement a layer from scratch. Know why every choice was made."},
+  {icon:"🚢",title:"Ship Real Things",desc:"Average: Jupyter notebooks. Exceptional: deployed products with real users, monitoring, and a README explaining the architecture."},
+  {icon:"✍️",title:"Write Publicly",desc:"Blog posts about what you build. On Medium, Substack, or dev.to. Writing forces clarity and builds an audience."},
+  {icon:"📡",title:"Stay at the Frontier",desc:"Read papers the week they drop. Reproduce key results in 2 weeks. Tweet findings. This thinking pattern separates researchers from followers."},
+  {icon:"🧱",title:"Build Systems, Not Features",desc:"Think about reliability, latency, cost, and failure modes from day one. Develop the systems mindset early — it compounds."},
+  {icon:"🤝",title:"Build in Public",desc:"Daily commits. Tweet projects. Share learnings. Exceptional candidates have a public trail of credibility before they even apply."}
+];
+
+const CAREER = [
+  {p:"Now → Month 4",t:"SWE / AI Intern at Startup",d:"Target Indian AI startups: Sarvam AI, Krutrim, Fractal Analytics, Yellow.ai. Skills: Python, backend, basic ML."},
+  {p:"Year 3–4",t:"AI/ML Intern at Tier-1",d:"Google, Microsoft, Amazon, Flipkart. Most important stepping stone. Have portfolio + LLM engineering experience."},
+  {p:"Year 4–5",t:"AI Engineer, Top Tech Co.",d:"Google DeepMind, Meta AI, Microsoft Azure AI, or frontier AI startups (Cohere, Mistral, Perplexity)."},
+  {p:"Year 5–7",t:"Senior → Target OpenAI",d:"3+ years production AI experience + OSS presence = competitive for OpenAI, Anthropic engineering roles."}
+];
+
+// Render phases
+const p0 = document.getElementById('p0');
+const phaseTabs = {};
+PHASES.forEach((ph, i) => {
+  const div = document.createElement('div');
+  div.className = 'phase';
+  div.innerHTML = `
+    <div class="ph" onclick="togglePhase(${i})">
+      <div class="pn">${ph.num}</div>
+      <div class="pi"><h3>${ph.name}</h3><p>${ph.sub}</p></div>
+      <div class="pd"><span style="color:${ph.color}">${ph.dur}</span><b id="pt${i}">+</b></div>
+    </div>
+    <div class="pbody" id="pb${i}">
+      <div class="ptabs">
+        ${["Learn","Skip","Project","Goals","Resources"].map((t,j)=>`<button class="ptab${j===0?' on':''}" onclick="switchPTab(${i},${j},this)">${t}</button>`).join('')}
+      </div>
+      <div class="pcontent" id="pc${i}"></div>
+    </div>`;
+  p0.appendChild(div);
+  phaseTabs[i] = 0;
+  renderPTab(i, 0);
+});
+
+function renderPTab(pi, ti) {
+  const ph = PHASES[pi];
+  const el = document.getElementById('pc'+pi);
+  if (ti===0) {
+    el.innerHTML = `<ul class="items">${ph.learn.map(x=>`<li style="color:${ph.color}" ><span style="color:${ph.color}">›</span><span style="color:#e4e4f0">${x}</span></li>`).join('')}</ul>`;
+  } else if (ti===1) {
+    el.innerHTML = ph.skip.length ? `<ul class="items cross">${ph.skip.map(x=>`<li><span style="color:#f0607a">✕</span><span style="color:#7a7a9a">${x}</span></li>`).join('')}</ul>` : `<p style="color:var(--dim);font-size:13px">Cover everything in this phase.</p>`;
+  } else if (ti===2) {
+    el.innerHTML = ph.project ? `<div class="proj"><div class="proj-label" style="color:${ph.color}">Build This</div><h4>${ph.project.name}</h4><p>${ph.project.desc}</p><div class="tags">${ph.project.tags.map(t=>`<span class="tag" style="background:${ph.color}18;color:${ph.color};border:1px solid ${ph.color}40">${t}</span>`).join('')}</div></div>` : `<p style="color:var(--dim);font-size:13px">No standalone project this phase — skills build across phases.</p>`;
+  } else if (ti===3) {
+    el.innerHTML = `<ul class="items done">${ph.goals.map(x=>`<li><span style="color:#5ef0b0">✓</span><span style="color:#e4e4f0">${x}</span></li>`).join('')}</ul>`;
+  } else {
+    el.innerHTML = `<ul class="items pin">${ph.res.map(x=>`<li><span>📎</span><span style="color:#e4e4f0;flex:1">${x}</span><span style="font-family:monospace;font-size:9px;padding:2px 6px;background:rgba(94,240,176,0.1);color:#5ef0b0;border:1px solid rgba(94,240,176,0.2);border-radius:2px;margin-left:8px;white-space:nowrap">FREE</span></li>`).join('')}</ul>`;
+  }
+}
+
+function switchPTab(pi, ti, btn) {
+  document.querySelectorAll(`#pb${pi} .ptab`).forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderPTab(pi, ti);
+}
+
+function togglePhase(i) {
+  const body = document.getElementById('pb'+i);
+  const tog = document.getElementById('pt'+i);
+  const open = body.classList.toggle('on');
+  tog.textContent = open ? '−' : '+';
+}
+
+// Render bars
+const barsEl = document.getElementById('bars');
+[["Deep Study","2 hr","#7b6cf6",65],["Project Building","2.5 hr","#f5956a",80],["DSA Practice","1 hr","#5ef0b0",32],["Reading/Theory","1 hr","#f0607a",32],["Evening Review","2 hr","#f5d94e",65]].forEach(([l,v,c,w])=>{
+  barsEl.innerHTML += `<div class="bar-row"><div class="bar-top"><span>${l}</span><span class="bar-val" style="color:${c}">${v}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${w}%;background:${c}"></div></div></div>`;
+});
+
+// Render timetable
+const ttEl = document.getElementById('timetable');
+ttEl.innerHTML = '<div style="font-family:monospace;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:2px;margin:16px 0 8px">Full Schedule</div>';
+TIMETABLE.forEach(r=>{
+  ttEl.innerHTML += `<div class="trow"><span class="tdur">${r.d}</span><div class="ttime">${r.t}</div><div class="tact">${r.a}</div><div class="tnote">${r.n}</div></div>`;
+});
+
+// Render milestones
+const tlEl = document.getElementById('timeline');
+MILESTONES.forEach(m=>{
+  tlEl.innerHTML += `<div class="ms"><div class="ms-dot" style="border-color:${m.c};color:${m.c}">${m.m.replace('Month ','M')}</div><div class="ms-tag" style="color:${m.c}">${m.m}</div><h4>${m.title}</h4><div class="ms-box"><ul class="items done">${m.items.map(x=>`<li><span style="color:#5ef0b0;font-size:11px">✓</span><span style="color:var(--dim)">${x}</span></li>`).join('')}</ul></div></div>`;
+});
+
+// Render projects
+const prEl = document.getElementById('projects');
+PHASES.filter(p=>p.project).forEach(p=>{
+  prEl.innerHTML += `<div style="background:var(--s);border:1px solid var(--b);border-top:2px solid ${p.color};border-radius:8px;padding:16px;margin-bottom:12px"><div style="font-family:monospace;font-size:10px;color:${p.color};text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Phase ${p.num} · ${p.dur}</div><div style="font-size:15px;font-weight:700;margin-bottom:8px">${p.project.name}</div><div style="font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:10px">${p.project.desc}</div><div class="tags">${p.project.tags.map(t=>`<span class="tag" style="background:${p.color}18;color:${p.color};border:1px solid ${p.color}40">${t}</span>`).join('')}</div></div>`;
+});
+prEl.innerHTML += `<div style="background:var(--s);border:1px solid var(--b);border-radius:8px;padding:16px;margin-top:4px"><div style="font-family:monospace;font-size:10px;color:var(--a3);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">Solo AI Service Stack (Month 6+)</div>${[["Frontend","Next.js or React"],["Backend","FastAPI (Python)"],["Database","PostgreSQL + pgvector"],["LLM","OpenAI / Anthropic API or Ollama"],["Auth","Clerk or Supabase Auth"],["Payments","Stripe"],["Deploy","Railway + Vercel"],["Monitoring","Langfuse (free tier)"]].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--b);font-size:13px"><span style="color:var(--dim);font-family:monospace;font-size:11px">${k}</span><span>${v}</span></div>`).join('')}</div>`;
+
+// Render exceptional
+const exEl = document.getElementById('exceptional');
+EXCEPTIONAL.forEach(e=>{
+  exEl.innerHTML += `<div class="exc"><div class="exc-icon">${e.icon}</div><div><h4>${e.title}</h4><p>${e.desc}</p></div></div>`;
+});
+
+// Render career
+const crEl = document.getElementById('career');
+CAREER.forEach(c=>{
+  crEl.innerHTML += `<div class="cstep"><div class="cperiod">${c.p}</div><div><div class="ctitle">${c.t}</div><div class="cdesc">${c.d}</div></div></div>`;
+});
+
+// Tab switching
+function showPage(i) {
+  document.querySelectorAll('.page').forEach((p,j)=>p.classList.toggle('on',j===i));
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.querySelectorAll('.bntab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  window.scrollTo(0,0);
+}
+
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+document.getElementById('installBtn').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const {outcome} = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installBanner').style.display = 'none';
+  }
+};
+document.getElementById('dismissBtn').onclick = () => {
+  document.getElementById('installBanner').style.display = 'none';
+};
+
+// Service Worker for offline
+if ('serviceWorker' in navigator) {
+  const sw = `
+    const CACHE = 'roadmap-v1';
+    self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/']))));
+    self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+  `;
+  const blob = new Blob([sw], {type:'application/javascript'});
+  const url = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url);
+}
+</script>
+</body>
+</html>
